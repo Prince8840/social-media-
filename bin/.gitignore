@@ -1,0 +1,37 @@
+# Target & Build outputs
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Eclipse IDE
+.settings/
+.project
+.classpath
+.factorypath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Application logs & Uploads
+logs/
+uploads/
+*.log
+
+# Environment configuration overrides
+.env
+application-local.properties

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConnectSphere — Project Presentation</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-purple: #c084fc;
+      --accent-green: #34d399;
+      --accent-orange: #fb923c;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #cbd5e1;
+      --shadow-glow: 0 10px 30px -10px rgba(56, 189, 248, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    /* Presentation Viewport */
+    .deck-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide {
+      position: absolute;
+      width: 90vw;
+      max-width: 1300px;
+      height: 82vh;
+      max-height: 780px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: scale(0.95) translateY(20px);
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: all;
+      z-index: 10;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      margin-bottom: 20px;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .slide-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    /* Hero Cover Slide */
+    .hero-slide {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.15) 0%, rgba(30, 41, 59, 1) 70%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.2rem;
+      color: white;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tagline {
+      font-size: 1.3rem;
+      color: var(--accent-indigo);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 28px;
+      max-width: 900px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .hero-desc-box p {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .highlights-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 8px;
+    }
+
+    .highlight-item {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .highlight-item i {
+      color: var(--accent-green);
+      font-size: 0.8rem;
+    }
+
+    /* Content Layout Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      height: 100%;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 24px;
+      height: 100%;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-list li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-size: 1.2rem;
+    }
+
+    /* Bottom Navigation Bar */
+    .deck-controls {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 40px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.2s ease;
+      font-size: 1.1rem;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-blue);
+      color: var(--bg-dark);
+      transform: scale(1.1);
+    }
+
+    .slide-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* Table styling */
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .custom-table th, .custom-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .custom-table th {
+      color: var(--accent-blue);
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .custom-table td {
+      color: var(--text-muted);
+    }
+
+    .custom-table tr:hover td {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.02);
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck-container">
+
+  <!-- SLIDE 1: PROJECT INTRODUCTION (NO TECH NAMES) -->
+  <div class="slide hero-slide active" id="slide-1">
+    <div class="hero-logo"><i class="fa-solid fa-globe"></i></div>
+    <h1 class="hero-title">ConnectSphere</h1>
+    <div class="hero-tagline">Connect • Share • Engage</div>
+
+    <div class="hero-desc-box">
+      <h4>Project Introduction</h4>
+      <p>ConnectSphere is an enterprise social networking platform that allows users to create profiles, connect with other users, share posts, interact through likes and comments, and communicate through private messaging.</p>
+      
+      <h4 style="color: var(--accent-green); margin-top: 10px;">Project Purpose</h4>
+      <p>To provide a secure and user-friendly platform where users can connect, share content, communicate, and manage their social activities in one place.</p>
+      
+      <h4 style="color: var(--accent-orange); margin-top: 10px;">Key Highlights</h4>
+      <div class="highlights-list">
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> User registration & login</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> User profiles</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> Follow & unfollow users</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> Create & share posts</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> Like & comment on posts</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> Private messaging</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> Notifications</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> Search functionality</div>
+        <div class="highlight-item"><i class="fa-solid fa-check"></i> Admin controls</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: PROBLEM STATEMENT -->
+  <div class="slide" id="slide-2">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-triangle-exclamation"></i> Background & Need</div>
+      <h2 class="slide-title">Problem Statement</h2>
+    </div>
+    <div class="card" style="border-left: 4px solid var(--accent-orange); height: 100%;">
+      <div class="card-title" style="color: var(--accent-orange);"><i class="fa-solid fa-bullseye"></i> Key Challenges Addressed</div>
+      <ul class="card-list" style="gap: 16px; margin-top: 10px;">
+        <li><strong>Fragmented Communication:</strong> Users often have to use separate applications for posting content, connecting with friends, and direct messaging.</li>
+        <li><strong>Security & Credential Risks:</strong> Basic web applications without strong password protection and session management leave user accounts vulnerable to unauthorized access.</li>
+        <li><strong>Lack of Administrative Control:</strong> Without proper administrative moderation tools, online communities suffer from unmoderated content and fake or abusive accounts.</li>
+        <li><strong>Need for a Centralized Social Hub:</strong> Users need a single, easy-to-use platform where they can manage their profile, post updates, interact with friends, and receive notifications.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: OBJECTIVES -->
+  <div class="slide" id="slide-3">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-bullseye"></i> Project Goals</div>
+      <h2 class="slide-title">Project Objectives</h2>
+    </div>
+    <div class="card" style="border-left: 4px solid var(--accent-blue); height: 100%;">
+      <div class="card-title" style="color: var(--accent-blue);"><i class="fa-solid fa-circle-check"></i> Core Objectives</div>
+      <ul class="card-list" style="gap: 16px; margin-top: 10px;">
+        <li><strong>Secure Identity Management:</strong> Build a reliable user registration and login system with encrypted password storage.</li>
+        <li><strong>User Profile Customization:</strong> Allow users to personalize their profiles with bio information, avatar photos, and cover images.</li>
+        <li><strong>Content Sharing & Engagement:</strong> Enable post creation with image attachments, timeline news feeds, post likes, and comments.</li>
+        <li><strong>Direct Communication & Networking:</strong> Provide a private user-to-user messaging system and follow/unfollow capability.</li>
+        <li><strong>Admin Governance:</strong> Provide administrators with tools to view statistics, manage user status, lock accounts, and delete posts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: MAIN FEATURES OVERVIEW -->
+  <div class="slide" id="slide-4">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-list-check"></i> System Overview</div>
+      <h2 class="slide-title">Main Features Overview</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-blue);"><i class="fa-solid fa-user-lock"></i> Account & Security</div>
+        <ul class="card-list">
+          <li>User registration & secure login</li>
+          <li>BCrypt password hashing</li>
+          <li>Role-based access control</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-indigo);"><i class="fa-solid fa-id-card"></i> User Profiles & Social Graph</div>
+        <ul class="card-list">
+          <li>Avatar & cover photo upload</li>
+          <li>Bio & details editing</li>
+          <li>Follow & unfollow users</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-green);"><i class="fa-solid fa-heart"></i> Content & Interactivity</div>
+        <ul class="card-list">
+          <li>Create posts with images</li>
+          <li>AJAX post like toggling</li>
+          <li>Post commenting system</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-orange);"><i class="fa-solid fa-shield-cat"></i> Messaging & Admin Suite</div>
+        <ul class="card-list">
+          <li>Private direct messaging</li>
+          <li>Unread notifications & search</li>
+          <li>Admin user control & moderation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: USER FEATURES -->
+  <div class="slide" id="slide-5">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-users"></i> User Module</div>
+      <h2 class="slide-title">User Features</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-blue);"><i class="fa-solid fa-user-gear"></i> Profile & Identity</div>
+        <ul class="card-list">
+          <li>Register new user account</li>
+          <li>Log in with email or username</li>
+          <li>Update avatar, cover photo & bio</li>
+          <li>Change account password</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-indigo);"><i class="fa-solid fa-newspaper"></i> Feed & Posts</div>
+        <ul class="card-list">
+          <li>Create text posts with photos</li>
+          <li>View personal timeline feed</li>
+          <li>Delete own published posts</li>
+          <li>View post detail pages</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-green);"><i class="fa-solid fa-comments"></i> Interactivity & Messaging</div>
+        <ul class="card-list">
+          <li>Like and unlike posts instantly</li>
+          <li>Write comments on posts</li>
+          <li>Send & receive direct messages</li>
+          <li>Search users and posts easily</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: ADMIN FEATURES -->
+  <div class="slide" id="slide-6">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-user-shield"></i> Admin Module</div>
+      <h2 class="slide-title">Admin Features & Governance</h2>
+    </div>
+    <div class="card" style="border-left: 4px solid var(--accent-indigo); height: 100%;">
+      <div class="card-title" style="color: var(--accent-indigo);"><i class="fa-solid fa-gauge-high"></i> Administrator Capabilities</div>
+      <ul class="card-list" style="gap: 14px; margin-top: 10px;">
+        <li><strong>Platform Statistics Overview:</strong> Admin dashboard displaying key metrics like total users, total posts, and system activity summary.</li>
+        <li><strong>User Account Status Control:</strong> Enable or disable user accounts to control platform access.</li>
+        <li><strong>Account Locking:</strong> Lock user accounts in case of policy violations or suspicious activities.</li>
+        <li><strong>Post Content Moderation:</strong> Review and delete posts or comments that violate community guidelines.</li>
+        <li><strong>Security Audit Logs:</strong> View system security logs and track administrative actions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: HOW THE SYSTEM WORKS -->
+  <div class="slide" id="slide-7">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-diagram-project"></i> Workflow</div>
+      <h2 class="slide-title">How the System Works (Basic Workflow)</h2>
+    </div>
+    <div class="grid-4" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr;">
+      <div class="card" style="border-top: 4px solid var(--accent-blue);">
+        <div class="card-title" style="color: var(--accent-blue);">1. User Access</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">User registers an account, logs in securely, and sets up profile details.</p>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--accent-indigo);">
+        <div class="card-title" style="color: var(--accent-indigo);">2. Post Creation</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">User writes a post, uploads an image, and submits the content form.</p>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--accent-green);">
+        <div class="card-title" style="color: var(--accent-green);">3. DB Processing</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">System validates input, saves post data in MySQL database, and stores uploaded files.</p>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--accent-orange);">
+        <div class="card-title" style="color: var(--accent-orange);">4. Interaction</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Post appears on feed. Followers like, comment, or send private messages.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: DATABASE OVERVIEW -->
+  <div class="slide" id="slide-8">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-database"></i> Persistence Layer</div>
+      <h2 class="slide-title">Database Overview & Entities</h2>
+    </div>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Entity Table</th>
+          <th>Primary Key</th>
+          <th>Foreign Keys</th>
+          <th>Key Fields</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color: var(--accent-blue);">USERS</strong></td>
+          <td>id</td>
+          <td>—</td>
+          <td>username, email, password, bio, enabled, account_non_locked</td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--accent-indigo);">ROLES</strong></td>
+          <td>id</td>
+          <td>—</td>
+          <td>name (ROLE_USER, ROLE_ADMIN)</td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--accent-green);">POSTS</strong></td>
+          <td>id</td>
+          <td>user_id</td>
+          <td>content, media_url, like_count, comment_count, created_at</td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--accent-orange);">COMMENTS</strong></td>
+          <td>id</td>
+          <td>post_id, user_id</td>
+          <td>content, created_at</td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--accent-purple);">MESSAGES</strong></td>
+          <td>id</td>
+          <td>sender_id, recipient_id</td>
+          <td>content, is_read, created_at</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SLIDE 9: TECHNOLOGIES USED -->
+  <div class="slide" id="slide-9">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-microchip"></i> Tech Stack</div>
+      <h2 class="slide-title">Technologies Used</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-blue);"><i class="fa-brands fa-java"></i> Backend Framework</div>
+        <ul class="card-list">
+          <li>Java 21 LTS (Programming Language)</li>
+          <li>Spring Boot 3.3.2 (Core Framework)</li>
+          <li>Apache Maven (Build Tool)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-indigo);"><i class="fa-solid fa-lock"></i> Security & Persistence</div>
+        <ul class="card-list">
+          <li>Spring Security 6 (Auth & RBAC)</li>
+          <li>Spring Data JPA (Data Repositories)</li>
+          <li>Hibernate 6 (ORM Database Mapping)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-green);"><i class="fa-solid fa-database"></i> Database Engine</div>
+        <ul class="card-list">
+          <li>MySQL 8.0 (Relational Database)</li>
+          <li>H2 Database (In-memory dev testing)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-orange);"><i class="fa-solid fa-desktop"></i> Frontend & UI</div>
+        <ul class="card-list">
+          <li>JSP & JSTL 3.0 (Server View Templates)</li>
+          <li>Bootstrap 5.3 & CSS3 (UI Styling)</li>
+          <li>JavaScript / Fetch API (AJAX Updates)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: SECURITY FEATURES -->
+  <div class="slide" id="slide-10">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-shield-halved"></i> Protection</div>
+      <h2 class="slide-title">Security Features</h2>
+    </div>
+    <div class="card" style="border-left: 4px solid var(--accent-blue); height: 100%;">
+      <div class="card-title" style="color: var(--accent-blue);"><i class="fa-solid fa-key"></i> Implemented Security Measures</div>
+      <ul class="card-list" style="gap: 14px; margin-top: 10px;">
+        <li><strong>BCrypt Password Hashing:</strong> User passwords are encrypted using BCrypt algorithm before being saved in the database.</li>
+        <li><strong>Form-Based Authentication:</strong> Secure login form managed by Spring Security to authenticate registered users.</li>
+        <li><strong>Role-Based Access Control (RBAC):</strong> Restricts access to admin features (`ROLE_ADMIN`) while keeping user routes safe (`ROLE_USER`).</li>
+        <li><strong>CSRF Token Protection:</strong> Prevents Cross-Site Request Forgery attacks on form submissions.</li>
+        <li><strong>Global Exception Handling:</strong> Graceful handling of errors to prevent exposing internal application details.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: TESTING -->
+  <div class="slide" id="slide-11">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-vial-circle-check"></i> Quality Assurance</div>
+      <h2 class="slide-title">Software Testing</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-blue);"><i class="fa-solid fa-check"></i> Unit Testing</div>
+        <p style="font-size: 0.95rem; color: var(--text-muted);">Automated unit tests using <strong>JUnit 5</strong> to test service methods and business logic.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-indigo);"><i class="fa-solid fa-robot"></i> Mocking</div>
+        <p style="font-size: 0.95rem; color: var(--text-muted);">Using <strong>Mockito</strong> to mock repository layers and test services independently.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color: var(--accent-green);"><i class="fa-solid fa-shield-virus"></i> Security Testing</div>
+        <p style="font-size: 0.95rem; color: var(--text-muted);">Testing route access and role authorization using <strong>Spring Security Test</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: FUTURE SCOPE -->
+  <div class="slide" id="slide-12">
+    <div class="slide-header">
+      <div class="category-badge"><i class="fa-solid fa-rocket"></i> Future Enhancements</div>
+      <h2 class="slide-title">Future Scope</h2>
+    </div>
+    <div class="card" style="border-left: 4px solid var(--accent-orange); height: 100%;">
+      <div class="card-title" style="color: var(--accent-orange);"><i class="fa-solid fa-lightbulb"></i> Potential Enhancements</div>
+      <ul class="card-list" style="gap: 14px; margin-top: 10px;">
+        <li><strong>Real-Time Messaging with WebSockets:</strong> Upgrade direct messaging to support instant real-time chat updates without manual page updates.</li>
+        <li><strong>Cloud Media Storage Integration:</strong> Integrate cloud storage services for handling larger volumes of post image uploads.</li>
+        <li><strong>Mobile Application Version:</strong> Develop companion mobile applications for Android and iOS devices.</li>
+        <li><strong>Advanced Engagement Analytics:</strong> Add interactive charts and graphs to the admin dashboard for deeper user engagement insights.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: CONCLUSION -->
+  <div class="slide hero-slide" id="slide-13">
+    <div class="hero-logo" style="background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));">
+      <i class="fa-solid fa-flag-checkered"></i>
+    </div>
+    <h1 class="hero-title" style="font-size: 3.2rem;">Thank You!</h1>
+    <p class="hero-desc-box" style="text-align: center; margin-bottom: 20px;">
+      ConnectSphere successfully provides a secure, user-friendly, and feature-rich social networking platform built with modern Java web technologies.
+    </p>
+    <div class="category-badge" style="background: rgba(52, 211, 153, 0.1); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.3);">
+      <i class="fa-solid fa-comments"></i> Open for Q&A Defense & Discussion
+    </div>
+  </div>
+
+</div>
+
+<!-- Deck Controls -->
+<div class="deck-controls">
+  <button class="nav-btn" id="prev-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
+  <span class="slide-counter" id="counter">SLIDE 1 / 13</span>
+  <button class="nav-btn" id="next-btn" title="Next Slide (Right Arrow)"><i class="fa-solid fa-chevron-right"></i></button>
+  <button class="nav-btn" id="fullscreen-btn" title="Toggle Fullscreen (F)"><i class="fa-solid fa-expand"></i></button>
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 13;
+
+  const counterEl = document.getElementById('counter');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+  function showSlide(index) {
+    if (index < 1) index = 1;
+    if (index > totalSlides) index = totalSlides;
+
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById(`slide-${index}`).classList.add('active');
+
+    currentSlide = index;
+    counterEl.textContent = `SLIDE ${currentSlide} / ${totalSlides}`;
+  }
+
+  prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+  nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'Space') {
+      showSlide(currentSlide + 1);
+    } else if (e.key === 'ArrowLeft') {
+      showSlide(currentSlide - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+    }
+  });
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  }
+
+  fullscreenBtn.addEventListener('click', toggleFullscreen);
+</script>
+
+</body>
+</html>

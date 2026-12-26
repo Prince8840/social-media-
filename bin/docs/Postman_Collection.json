@@ -1,0 +1,104 @@
+{
+	"info": {
+		"_postman_id": "c7a84e20-31f0-4a89-9e10-connectsphere",
+		"name": "ConnectSphere API Collection",
+		"description": "Postman API Collection for testing ConnectSphere Enterprise Social Platform endpoints.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{"key": "username", "value": "testuser"},
+								{"key": "email", "value": "testuser@connectsphere.com"},
+								{"key": "password", "value": "password123"},
+								{"key": "confirmPassword", "value": "password123"},
+								{"key": "firstName", "value": "Test"},
+								{"key": "lastName", "value": "User"}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{"key": "usernameOrEmail", "value": "john_doe"},
+								{"key": "password", "value": "password123"}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Posts & Feed",
+			"item": [
+				{
+					"name": "Get User Feed",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/feed?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["feed"],
+							"query": [
+								{"key": "page", "value": "0"},
+								{"key": "size", "value": "10"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Toggle Like",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{baseUrl}}/likes/toggle/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["likes", "toggle", "1"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	]
+}

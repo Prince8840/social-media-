@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: connectsphere_app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_URL=jdbc:mysql://db:3306/connectsphere_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      - DB_USERNAME=connectsphere_user
+      - DB_PASSWORD=connectsphere_password
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - connectsphere_uploads:/app/uploads
+      - connectsphere_logs:/app/logs
+    restart: always
+
+  db:
+    image: mysql:8.0
+    container_name: connectsphere_db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: connectsphere_db
+      MYSQL_USER: connectsphere_user
+      MYSQL_PASSWORD: connectsphere_password
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+volumes:
+  mysql_data:
+  connectsphere_uploads:
+  connectsphere_logs:
